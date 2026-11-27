@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "viva-bioreactordesign-studies"
+version = "0.1.0"
+description = "Studies and investigations built on viva-bioreactordesign (the BioReactorDesign / BiRD bioreactor engine). The simulator is the pinned viva-bioreactordesign package; each study records the pin under `simulator:` for reproducibility. Onboarded to the vivarium-workbench."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Vivarium Collective" }]
+keywords = ["bioreactor", "bird", "openfoam", "multiscale", "process-bigraph", "vivarium"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    # The BiRD engine-provider, pinned by released version for reproducibility
+    # (every study.yaml also records the pin under `simulator:`). Provides the
+    # `viva_bioreactordesign` package, so this workspace's study `composite:`
+    # dotted paths (viva_bioreactordesign.composites.*) resolve from the installed
+    # pin. The OpenFOAM/BiRD solver is invoked lazily at run (see that repo).
+    "viva-bioreactordesign",   # git tag 0.1.0 (see [tool.uv.sources])
+    # Workbench + discovery-engine: read-only dashboards + run-earned grading
+    # (this workspace is onboarded to the vivarium-workbench).
+    "vivarium-workbench",
+    "viva-discovery-engine",
+    # Visualization decorator + compute libs used by the studies' viz/render.py.
+    "viva-superpowers",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/vivarium-collective/viva-bioreactordesign-studies"
+Issues = "https://github.com/vivarium-collective/viva-bioreactordesign-studies/issues"
+
+# Metadata-only wheel: this repo is the studies workspace and ships no importable
+# package of its own — the `viva_bioreactordesign` package (with its composite
+# specs) lives in viva-bioreactordesign, installed from the pin below.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.uv.sources]
+viva-bioreactordesign = { git = "https://github.com/vivarium-collective/viva-bioreactordesign.git", tag = "0.1.0" }
+vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+viva-discovery-engine = { git = "https://github.com/vivarium-collective/discovery-engine.git", branch = "main" }
+viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
+
+[tool.uv]
+# vivarium-workbench caps viva-discovery-engine by semver policy; resolve DE from
+# git main so this workspace tracks the current engine (matches the other viva
+# workspaces).
+override-dependencies = [
+    "viva-discovery-engine @ git+https://github.com/vivarium-collective/discovery-engine.git@main",
+]
