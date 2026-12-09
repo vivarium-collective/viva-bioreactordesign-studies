@@ -1,5 +1,7 @@
 # viva-bioreactordesign-studies
 
+> **[Open the read-only workbench](https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fviva-bioreactordesign-studies%2Fworkbench)** to browse this workspace's composites, studies, and results in your browser — or run it locally with `vivarium-workbench serve --workspace .`.
+
 Studies and investigations built on [viva-bioreactordesign](https://github.com/vivarium-collective/viva-bioreactordesign)
 (the [BioReactorDesign](https://github.com/jacksonwalker/BioReactorDesign) / BiRD
 bioreactor engine). The simulator is the standalone **engine-provider** package
