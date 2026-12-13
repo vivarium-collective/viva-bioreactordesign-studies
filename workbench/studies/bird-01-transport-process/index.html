@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="bird-01-transport-process" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1166,6 +1170,8 @@ standalone behavior is preserved.
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">transport-process-emits-zero-biomass-delta</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="transport-process-emits-zero-biomass-delta" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">BiRDTransportProcess emits a zero biomass delta over a full run — the cell engine owns biomass, so the transport process must never write it.</div>
       
@@ -1207,6 +1213,8 @@ requires: [{"listener": "biomass_delta"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">o2-transport-equals-kla-driving-force</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="o2-transport-equals-kla-driving-force" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The emitted dissolved-O2 delta equals kLa·(C*_O2 − C_O2) at the configured operating point — the transport contribution must match the gas–liquid driving-force form.</div>
       
@@ -1248,6 +1256,8 @@ requires: [{"listener": "dissolved_o2_delta"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">glucose-transport-is-zero</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="glucose-transport-is-zero" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The emitted glucose transport contribution equals zero — glucose has no gas-phase transport term; only cell consumption changes it.</div>
       
@@ -1289,6 +1299,8 @@ requires: [{"listener": "glucose_transport"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">co2-stripping-symmetric-with-o2</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="co2-stripping-symmetric-with-o2" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The emitted dissolved-CO2 delta follows kLa·(C*−C) with the CO2 Henry constant and the correct sign — the symmetric counterpart of O2 uptake.</div>
       
@@ -1330,6 +1342,8 @@ requires: [{"listener": "dissolved_co2_delta"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">reactor-process-matches-prerefactor-baseline</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="reactor-process-matches-prerefactor-baseline" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Standalone BiRDReactorProcess trajectories are identical to the pre-refactor implementation within tolerance — pure structural extraction.</div>
       
@@ -1371,6 +1385,8 @@ requires: [{"listener": "prerefactor_reference_trajectory"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">monod-cell-conforms-to-interface-contract</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="monod-cell-conforms-to-interface-contract" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">MonodCellProcess exposes cell_mass, external_exchange_fluxes, and growth rate with correct units, verified against the conformance fixture.</div>
       
@@ -1393,6 +1409,28 @@ requires: [{"listener": "cell_mass"}]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -1658,7 +1696,7 @@ requires: [{"listener": "cell_mass"}]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-bioreactordesign-studies", basePath: "/viva-bioreactordesign-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-bioreactordesign-studies/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-bioreactordesign-studies", "repo_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies", "commit": "cb3e1d8869ddf28a077a085c26a315cac5ac4193", "commit_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies/commit/cb3e1d8869ddf28a077a085c26a315cac5ac4193", "branch": "main", "lockfile": "uv.lock@bd25e8cf7e0b", "generated_at": "2026-12-11 04:21 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-bioreactordesign-studies", basePath: "/viva-bioreactordesign-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-bioreactordesign-studies/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-bioreactordesign-studies", "repo_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies", "commit": "9c82741f3001c25d083cf750c05c8df322eeb5a8", "commit_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies/commit/9c82741f3001c25d083cf750c05c8df322eeb5a8", "branch": "main", "lockfile": "uv.lock@273755692232", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/data-source.js"></script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/backend-features.js"></script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/rerun-link.js"></script>

@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="bird-04-reactor-geometry" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1133,6 +1137,8 @@ specific vessel.
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">geometry-selectable-via-config</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="geometry-selectable-via-config" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Reactor geometry (stirred-tank vs bubble-column) is chosen by a configuration field, selecting the active kLa correlation.</div>
       
@@ -1174,6 +1180,8 @@ requires: [{"variant_hook": "reactor_geometry"}]</pre>
         <span class="classification-pill classification-unclassified">unclassified</span>
         <strong style="font-size: 0.9em;">kla-matches-stirred-tank-correlation</strong>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="kla-matches-stirred-tank-correlation" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Under stirred-tank geometry, computed kLa matches the published correlation for the configured power input and superficial gas velocity within tolerance.</div>
       
@@ -1196,6 +1204,28 @@ requires: [{"variant_hook": "reactor_geometry"}, {"listener": "kla_o2"}]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -1461,7 +1491,7 @@ requires: [{"variant_hook": "reactor_geometry"}, {"listener": "kla_o2"}]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-bioreactordesign-studies", basePath: "/viva-bioreactordesign-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-bioreactordesign-studies/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-bioreactordesign-studies", "repo_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies", "commit": "cb3e1d8869ddf28a077a085c26a315cac5ac4193", "commit_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies/commit/cb3e1d8869ddf28a077a085c26a315cac5ac4193", "branch": "main", "lockfile": "uv.lock@bd25e8cf7e0b", "generated_at": "2026-12-11 04:21 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-bioreactordesign-studies", basePath: "/viva-bioreactordesign-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-bioreactordesign-studies/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-bioreactordesign-studies", "repo_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies", "commit": "9c82741f3001c25d083cf750c05c8df322eeb5a8", "commit_url": "https://github.com/vivarium-collective/viva-bioreactordesign-studies/commit/9c82741f3001c25d083cf750c05c8df322eeb5a8", "branch": "main", "lockfile": "uv.lock@273755692232", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/data-source.js"></script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/backend-features.js"></script>
 <script src="/viva-bioreactordesign-studies/workbench/assets/rerun-link.js"></script>
