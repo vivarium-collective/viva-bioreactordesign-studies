@@ -1,5 +1,6 @@
 schema_version: 2
 name: bioreactordesign-studies
+avatar: assets/avatar.svg  # rail icon in the workbench
 created: "2026-05-29"
 plugin_version: 0.8.1
 # No local package: the studies' composite specs live in the pinned
